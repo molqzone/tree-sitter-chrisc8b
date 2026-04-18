@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "chrisc8b",
+      "camelcase": "CHRISC8B",
+      "title": "CHRISC8B",
+      "scope": "source.chrisc8b",
+      "file-types": [
+        "chrisc8b"
+      ],
+      "injection-regex": "^chrisc8b$",
+      "class-name": "TreeSitterChrisc8b"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Chrisc8b grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "molqzone",
+        "email": "k3ruth@outlook.com",
+        "url": "341536.xyz"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/molqzone/tree-sitter-chrisc8b",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

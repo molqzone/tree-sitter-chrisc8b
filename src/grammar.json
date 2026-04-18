@@ -1,0 +1,940 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
+  "name": "chrisc8b",
+  "rules": {
+    "source_file": {
+      "type": "REPEAT",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_statement"
+      }
+    },
+    "_statement": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "label_definition"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pseudo_op"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "instruction"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "comment"
+        }
+      ]
+    },
+    "label_definition": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[a-zA-Z_#$@][a-zA-Z0-9_#$@]*"
+          },
+          {
+            "type": "STRING",
+            "value": ":"
+          }
+        ]
+      }
+    },
+    "instruction": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_instruction_name"
+          },
+          "named": true,
+          "value": "keyword"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "operands"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "_instruction_name": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "NOP"
+        },
+        {
+          "type": "STRING",
+          "value": "CLRWDT"
+        },
+        {
+          "type": "STRING",
+          "value": "SLEEP"
+        },
+        {
+          "type": "STRING",
+          "value": "SLEEPX"
+        },
+        {
+          "type": "STRING",
+          "value": "WAITB"
+        },
+        {
+          "type": "STRING",
+          "value": "WAITRD"
+        },
+        {
+          "type": "STRING",
+          "value": "WAITWR"
+        },
+        {
+          "type": "STRING",
+          "value": "WAITSPI"
+        },
+        {
+          "type": "STRING",
+          "value": "RDCODE"
+        },
+        {
+          "type": "STRING",
+          "value": "RCODE"
+        },
+        {
+          "type": "STRING",
+          "value": "WRCODE"
+        },
+        {
+          "type": "STRING",
+          "value": "EXEC"
+        },
+        {
+          "type": "STRING",
+          "value": "PUSHAS"
+        },
+        {
+          "type": "STRING",
+          "value": "POPAS"
+        },
+        {
+          "type": "STRING",
+          "value": "PUSHA2"
+        },
+        {
+          "type": "STRING",
+          "value": "POPA2"
+        },
+        {
+          "type": "STRING",
+          "value": "RET"
+        },
+        {
+          "type": "STRING",
+          "value": "RETZ"
+        },
+        {
+          "type": "STRING",
+          "value": "RETIE"
+        },
+        {
+          "type": "STRING",
+          "value": "CLRA"
+        },
+        {
+          "type": "STRING",
+          "value": "CLR"
+        },
+        {
+          "type": "STRING",
+          "value": "MOV"
+        },
+        {
+          "type": "STRING",
+          "value": "MOVA"
+        },
+        {
+          "type": "STRING",
+          "value": "INC"
+        },
+        {
+          "type": "STRING",
+          "value": "DEC"
+        },
+        {
+          "type": "STRING",
+          "value": "INCSZ"
+        },
+        {
+          "type": "STRING",
+          "value": "DECSZ"
+        },
+        {
+          "type": "STRING",
+          "value": "SWAP"
+        },
+        {
+          "type": "STRING",
+          "value": "AND"
+        },
+        {
+          "type": "STRING",
+          "value": "IOR"
+        },
+        {
+          "type": "STRING",
+          "value": "XOR"
+        },
+        {
+          "type": "STRING",
+          "value": "ADD"
+        },
+        {
+          "type": "STRING",
+          "value": "SUB"
+        },
+        {
+          "type": "STRING",
+          "value": "RCL"
+        },
+        {
+          "type": "STRING",
+          "value": "RCR"
+        },
+        {
+          "type": "STRING",
+          "value": "RETL"
+        },
+        {
+          "type": "STRING",
+          "value": "RETLN"
+        },
+        {
+          "type": "STRING",
+          "value": "MOVIP"
+        },
+        {
+          "type": "STRING",
+          "value": "MOVIA"
+        },
+        {
+          "type": "STRING",
+          "value": "MOVA1F"
+        },
+        {
+          "type": "STRING",
+          "value": "MOVA2F"
+        },
+        {
+          "type": "STRING",
+          "value": "MOVA2P"
+        },
+        {
+          "type": "STRING",
+          "value": "MOVA1P"
+        },
+        {
+          "type": "STRING",
+          "value": "MOVL"
+        },
+        {
+          "type": "STRING",
+          "value": "ANDL"
+        },
+        {
+          "type": "STRING",
+          "value": "IORL"
+        },
+        {
+          "type": "STRING",
+          "value": "XORL"
+        },
+        {
+          "type": "STRING",
+          "value": "ADDL"
+        },
+        {
+          "type": "STRING",
+          "value": "SUBL"
+        },
+        {
+          "type": "STRING",
+          "value": "CMPLN"
+        },
+        {
+          "type": "STRING",
+          "value": "CMPL"
+        },
+        {
+          "type": "STRING",
+          "value": "BC"
+        },
+        {
+          "type": "STRING",
+          "value": "BS"
+        },
+        {
+          "type": "STRING",
+          "value": "BTSC"
+        },
+        {
+          "type": "STRING",
+          "value": "BTSS"
+        },
+        {
+          "type": "STRING",
+          "value": "BCTC"
+        },
+        {
+          "type": "STRING",
+          "value": "BP1F"
+        },
+        {
+          "type": "STRING",
+          "value": "BP2F"
+        },
+        {
+          "type": "STRING",
+          "value": "BG1F"
+        },
+        {
+          "type": "STRING",
+          "value": "BG2F"
+        },
+        {
+          "type": "STRING",
+          "value": "JMP"
+        },
+        {
+          "type": "STRING",
+          "value": "CALL"
+        },
+        {
+          "type": "STRING",
+          "value": "JNZ"
+        },
+        {
+          "type": "STRING",
+          "value": "JZ"
+        },
+        {
+          "type": "STRING",
+          "value": "JNC"
+        },
+        {
+          "type": "STRING",
+          "value": "JC"
+        },
+        {
+          "type": "STRING",
+          "value": "CMPZ"
+        },
+        {
+          "type": "STRING",
+          "value": "WDT"
+        },
+        {
+          "type": "STRING",
+          "value": "HALT"
+        },
+        {
+          "type": "STRING",
+          "value": "WAITWR"
+        },
+        {
+          "type": "STRING",
+          "value": "PUSH"
+        },
+        {
+          "type": "STRING",
+          "value": "POP"
+        },
+        {
+          "type": "STRING",
+          "value": "RETURN"
+        },
+        {
+          "type": "STRING",
+          "value": "RETOK"
+        },
+        {
+          "type": "STRING",
+          "value": "RETI"
+        },
+        {
+          "type": "STRING",
+          "value": "DB"
+        },
+        {
+          "type": "STRING",
+          "value": "RETER"
+        },
+        {
+          "type": "STRING",
+          "value": "GOTO"
+        }
+      ]
+    },
+    "operands": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "[ \\t]+"
+                  }
+                ]
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "pseudo_op": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "equ_directive"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "org_directive"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "include_directive"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "end_directive"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "dw_directive"
+        }
+      ]
+    },
+    "equ_directive": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "[a-zA-Z_#$@][a-zA-Z0-9_#$@]*"
+          },
+          "named": true,
+          "value": "symbol"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \\t]*"
+        },
+        {
+          "type": "STRING",
+          "value": "EQU"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \\t]*"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        }
+      ]
+    },
+    "org_directive": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "ORG"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \\t]*"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        }
+      ]
+    },
+    "include_directive": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "INCLUDE"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \\t]*"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "[^;\\n\\r]+"
+          },
+          "named": true,
+          "value": "string"
+        }
+      ]
+    },
+    "dw_directive": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "DW"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \\t]*"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        }
+      ]
+    },
+    "end_directive": {
+      "type": "STRING",
+      "value": "END"
+    },
+    "expression": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "symbol"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "unary_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "binary_expression"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "("
+            },
+            {
+              "type": "SYMBOL",
+              "name": "expression"
+            },
+            {
+              "type": "STRING",
+              "value": ")"
+            }
+          ]
+        }
+      ]
+    },
+    "unary_expression": {
+      "type": "PREC",
+      "value": "unary",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "~"
+              },
+              {
+                "type": "STRING",
+                "value": "-"
+              }
+            ]
+          },
+          {
+            "type": "SYMBOL",
+            "name": "expression"
+          }
+        ]
+      }
+    },
+    "binary_expression": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC_RIGHT",
+          "value": "add_sub",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "+"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "add_sub",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "-"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "mul_div",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "*"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "mul_div",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "/"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "mul_div",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "%"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "shift",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "<<"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "shift",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": ">>"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "bit_op",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "&"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "bit_op",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "|"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "bit_op",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "STRING",
+                "value": "^"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "symbol": {
+      "type": "PATTERN",
+      "value": "[a-zA-Z_#$@][a-zA-Z0-9_#$@]*"
+    },
+    "_literal": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "number_hex"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "number_bin"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "number_dec"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        }
+      ]
+    },
+    "number_hex": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "0[xX][0-9a-fA-F]+"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[hH]'[0-9a-fA-F]+'"
+        }
+      ]
+    },
+    "number_bin": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "0[bB][01]+"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[bB]'[01]+'"
+        }
+      ]
+    },
+    "number_dec": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[0-9]+"
+        },
+        {
+          "type": "PATTERN",
+          "value": "0[dD][0-9]+"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[dD]'[0-9]+'"
+        }
+      ]
+    },
+    "string": {
+      "type": "PATTERN",
+      "value": "'[^']*'"
+    },
+    "comment": {
+      "type": "PATTERN",
+      "value": ";[^\\n\\r]*"
+    }
+  },
+  "extras": [
+    {
+      "type": "PATTERN",
+      "value": "[ \\t\\r\\n]"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "comment"
+    }
+  ],
+  "conflicts": [
+    [
+      "instruction"
+    ]
+  ],
+  "precedences": [
+    [
+      {
+        "type": "STRING",
+        "value": "bit_op"
+      },
+      {
+        "type": "STRING",
+        "value": "shift"
+      },
+      {
+        "type": "STRING",
+        "value": "add_sub"
+      },
+      {
+        "type": "STRING",
+        "value": "mul_div"
+      },
+      {
+        "type": "STRING",
+        "value": "unary"
+      }
+    ]
+  ],
+  "externals": [],
+  "inline": [],
+  "supertypes": [],
+  "reserved": {}
+}
